@@ -1,0 +1,179 @@
+{
+  "categories": [
+    {
+      "name": "General Knowledge",
+      "questions": [
+        {
+          "points": 200,
+          "question": "While the Tiger is our National Animal, which animal holds the official title of India's \"National Heritage Animal\"?",
+          "options": ["Lion", "Elephant", "Rhinoceros", "Leopard"],
+          "answer": "Elephant"
+        },
+        {
+          "points": 400,
+          "question": "Which iconic monument was built specifically to welcome King George V and Queen Mary on their visit to India in 1911?",
+          "options": ["India Gate", "Victoria Memorial", "Gateway of India", "Taj Mahal Palace"],
+          "answer": "Gateway of India"
+        },
+        {
+          "points": 600,
+          "question": "Which Indian city is famously known as the \"Silicon Valley of India\"?",
+          "options": ["Hyderabad", "Pune", "Chennai", "Bengaluru"],
+          "answer": "Bengaluru"
+        },
+        {
+          "points": 800,
+          "question": "India hosted the G20 Leaders' Summit for the first time in which year?",
+          "options": ["2021", "2022", "2023", "2024"],
+          "answer": "2023"
+        },
+        {
+          "points": 1000,
+          "question": "Which Indian state shares its international borders with three countries: Nepal, Bhutan, and China?",
+          "options": ["Arunachal Pradesh", "Sikkim", "Uttarakhand", "West Bengal"],
+          "answer": "Sikkim"
+        }
+      ]
+    },
+    {
+      "name": "Science & Tech",
+      "questions": [
+        {
+          "points": 200,
+          "question": "What is the two-letter chemical symbol for Gold?",
+          "options": ["Go", "Gd", "Au", "Ag"],
+          "answer": "Au"
+        },
+        {
+          "points": 400,
+          "question": "Which planet in our solar system currently holds the record for having the highest number of recognized moons?",
+          "options": ["Jupiter", "Mars", "Uranus", "Saturn"],
+          "answer": "Saturn"
+        },
+        {
+          "points": 600,
+          "question": "We use it on our smartphones every day, but what does the 'G' stand for in \"5G\" network technology?",
+          "options": ["Gigabit", "Generation", "Global", "Grid"],
+          "answer": "Generation"
+        },
+        {
+          "points": 800,
+          "question": "What is the name of India's first dedicated space mission launched by ISRO to study the Sun?",
+          "options": ["Surya-1", "Bhaskar-Pro", "Aditya-L1", "Helios-A"],
+          "answer": "Aditya-L1"
+        },
+        {
+          "points": 1000,
+          "question": "The incredibly powerful James Webb Space Telescope primarily observes the universe using which type of light?",
+          "options": ["Ultraviolet", "X-Ray", "Infrared", "Microwave"],
+          "answer": "Infrared"
+        }
+      ]
+    },
+    {
+      "name": "The Scroll",
+      "questions": [
+        {
+          "points": 200,
+          "question": "What does the popular internet abbreviation \"POV\" stand for, especially seen on Reels and Shorts?",
+          "options": ["Play On Video", "Point Of View", "Power Of Vision", "Place Of Value"],
+          "answer": "Point Of View"
+        },
+        {
+          "points": 400,
+          "question": "If someone says \"No Cap\" during a conversation or in a comment section, what are they trying to convey?",
+          "options": ["They are leaving", "They forgot their hat", "They are telling the truth / not lying", "They are angry"],
+          "answer": "They are telling the truth / not lying"
+        },
+        {
+          "points": 600,
+          "question": "Which AI chatbot, developed by the company OpenAI, became a massive global sensation for its ability to answer questions and write code?",
+          "options": ["Gemini", "Copilot", "ChatGPT", "Siri"],
+          "answer": "ChatGPT"
+        },
+        {
+          "points": 800,
+          "question": "Originally a gaming term, what three-letter abbreviation is now used as slang to describe someone who just blindly follows trends without thinking for themselves?",
+          "options": ["AFK", "NPC", "BRB", "BOT"],
+          "answer": "NPC"
+        },
+        {
+          "points": 1000,
+          "question": "What is the popular term for the harmful habit of obsessively scrolling through negative, sad, or alarming news on social media for long periods of time?",
+          "options": ["Rage-baiting", "Ghosting", "Doomscrolling", "Phishing"],
+          "answer": "Doomscrolling"
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "questions": [
+        {
+          "points": 200,
+          "question": "In the IPL, what is the official term for the rule introduced in 2023 that allows a team to replace a player in the playing XI during the middle of the match?",
+          "options": ["Super Sub", "X-Factor", "Impact Player", "Tactical Sub"],
+          "answer": "Impact Player"
+        },
+        {
+          "points": 400,
+          "question": "Which Formula 1 driver currently holds the all-time record for the most consecutive race wins in a single season?",
+          "options": ["Lewis Hamilton", "Max Verstappen", "Michael Schumacher", "Sebastian Vettel"],
+          "answer": "Max Verstappen"
+        },
+        {
+          "points": 600,
+          "question": "Who is the first and only Indian woman to win two consecutive Olympic medals in an individual sport?",
+          "options": ["Mary Kom", "Saina Nehwal", "Lovlina Borgohain", "PV Sindhu"],
+          "answer": "PV Sindhu"
+        },
+        {
+          "points": 800,
+          "question": "In April 2024, which Indian chess prodigy made history by becoming the youngest-ever winner of the FIDE Candidates Tournament at just 17 years old?",
+          "options": ["Rameshbabu Praggnanandhaa", "Nihal Sarin", "Vidit Gujrathi", "Gukesh D"],
+          "answer": "Gukesh D"
+        },
+        {
+          "points": 1000,
+          "question": "Which fast bowler holds the record for taking the fastest 50 wickets in IPL history, achieving the milestone in just 27 matches?",
+          "options": ["Lasith Malinga", "Jasprit Bumrah", "Kagiso Rabada", "Rashid Khan"],
+          "answer": "Kagiso Rabada"
+        }
+      ]
+    },
+    {
+      "name": "Spiritual (Satsang)",
+      "questions": [
+        {
+          "points": 200,
+          "question": "What was the childhood name of Bhagwan Swaminarayan before he began his Kalyan Yatra?",
+          "options": ["Nilkanth", "Sahajanand", "Ghanshyam", "Sarjoo"],
+          "answer": "Ghanshyam"
+        },
+        {
+          "points": 400,
+          "question": "Which spiritual leader expressed his immense love for the youth and sincere bhakti towards his guru, Yogiji Maharaj, through the famous sutra: \"Yuvako maru hriday che, yuvako maru sarvasva che\"?",
+          "options": ["P.P. Prabodh Swamiji", "P.P. Hariprasad Swamiji", "Shastriji Maharaj", "Bhagatji Maharaj"],
+          "answer": "P.P. Hariprasad Swamiji"
+        },
+        {
+          "points": 600,
+          "question": "Bhagwan Swaminarayan wrote which foundational scripture containing 212 shlokas that outlines the daily code of conduct for all devotees?",
+          "options": ["Vachanamrut", "Shikshapatri", "Swamini Vato", "Bhaktichintamani"],
+          "answer": "Shikshapatri"
+        },
+        {
+          "points": 800,
+          "question": "Guruhari P.P. Prabodh Swamiji has given a golden key for students. To score 95% in any exam (\"Jo tamare koi pan pariksha ma 95% score karva hoi toh...\"), living life according to which specific Vachanamrut is essential?",
+          "options": ["Vadtal 11", "Gadhada Pratham 22", "Gadhada Pratham 18", "Loya 12"],
+          "answer": "Gadhada Pratham 18"
+        },
+        {
+          "points": 1000,
+          "question": "For a student like us who studies in school or college, which of Guruhari P.P. Prabodh Swamiji’s four sutras (Seva, Smruti, Suhradbhav, Swadharma) represents their most important primary duty?",
+          "options": ["Seva", "Smruti", "Suhradbhav", "Swadharma"],
+          "answer": "Swadharma"
+        }
+      ]
+    }
+  ]
+}
