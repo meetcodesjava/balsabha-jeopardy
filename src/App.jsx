@@ -12,6 +12,21 @@ import {
 
 const QUESTION_TIME = 30;
 
+const demoQuestions = [
+  {
+    points: "DEMO",
+    question: "This is a practice question. Which colour is the sky on a clear day?",
+    options: ["Blue", "Green", "Red", "Black"],
+    answer: "Blue",
+  },
+  {
+    points: "DEMO",
+    question: "This is a practice question. How many days are there in a week?",
+    options: ["5", "6", "7", "8"],
+    answer: "7",
+  },
+];
+
 function App() {
   const [selected, setSelected] = useState(null);
   const [showOptions, setShowOptions] = useState(false);
@@ -38,8 +53,9 @@ function App() {
     setShowAnswer(true);
 
     if (selected) {
-      const { categoryIndex, questionIndex } = selected;
-      const question = data.categories[categoryIndex].questions[questionIndex];
+      const question = selected.demo
+        ? demoQuestions[selected.questionIndex]
+        : data.categories[selected.categoryIndex].questions[selected.questionIndex];
       const isCorrect =
         selectedOption !== null && question.options[selectedOption] === question.answer;
 
@@ -88,8 +104,9 @@ function App() {
 
       if (["1", "2", "3", "4"].includes(e.key) && showOptions && !showAnswer) {
         const idx = Number(e.key) - 1;
-        const question =
-          data.categories[selected.categoryIndex].questions[selected.questionIndex];
+        const question = selected.demo
+          ? demoQuestions[selected.questionIndex]
+          : data.categories[selected.categoryIndex].questions[selected.questionIndex];
         if (idx < question.options.length) {
           playSelect();
           setSelectedOption(idx);
@@ -127,6 +144,16 @@ function App() {
     setIsPaused(false);
   };
 
+  const startDemo = (index = 0) => {
+    playClick();
+    setSelected({ demo: true, questionIndex: index });
+    setShowOptions(false);
+    setShowAnswer(false);
+    setSelectedOption(null);
+    setTimeLeft(QUESTION_TIME);
+    setIsPaused(false);
+  };
+
   const resetGame = () => {
     const confirmed = window.confirm(
       "Reset the game? This will clear all answered questions."
@@ -149,8 +176,13 @@ function App() {
 
   // ================= QUESTION VIEW =================
   if (selected) {
-    const { categoryIndex, questionIndex } = selected;
-    const question = data.categories[categoryIndex].questions[questionIndex];
+    const { questionIndex } = selected;
+    const question = selected.demo
+      ? demoQuestions[questionIndex]
+      : data.categories[selected.categoryIndex].questions[questionIndex];
+    const categoryLabel = selected.demo
+      ? "Practice Round"
+      : data.categories[selected.categoryIndex].name;
 
     let timerColor = "text-green-400";
     if (timeLeft <= 15 && timeLeft > 6) timerColor = "text-yellow-400";
@@ -160,7 +192,7 @@ function App() {
       <div className={`min-h-screen flex items-center justify-center text-white p-6 ${cosmicBg} animate-fadeIn`}>
         <div className="relative bg-[#140b2e]/90 p-10 rounded-2xl border border-fuchsia-400/20 shadow-[0_0_40px_rgba(0,0,0,0.9)] max-w-3xl w-full text-center">
           <h2 className="text-xs tracking-widest uppercase text-fuchsia-300/70 mb-2">
-            {data.categories[categoryIndex].name}
+            {categoryLabel}
           </h2>
 
           <h1 className="jeopardy-points text-5xl mb-3">{question.points}</h1>
@@ -254,12 +286,20 @@ function App() {
             </h3>
           )}
 
-          <div className="mt-10">
+          <div className="mt-10 flex items-center justify-center gap-3">
+            {selected.demo && showAnswer && questionIndex < demoQuestions.length - 1 && (
+              <button
+                className="px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-fuchsia-600 shadow-[0_0_15px_rgba(168,85,247,0.6)] hover:scale-105 active:scale-95 transition"
+                onClick={() => startDemo(questionIndex + 1)}
+              >
+                Next Practice Question
+              </button>
+            )}
             <button
               className="px-6 py-2 rounded-lg bg-red-700 hover:bg-red-800 active:scale-95 transition"
               onClick={backToBoard}
             >
-              Back to Board
+              {selected.demo ? "Finish Practice" : "Back to Board"}
             </button>
           </div>
         </div>
@@ -270,7 +310,13 @@ function App() {
   // ================= BOARD VIEW =================
   return (
     <div className={`min-h-screen text-white p-6 ${cosmicBg} animate-fadeIn`}>
-      <div className="flex justify-end max-w-7xl mx-auto mb-2">
+      <div className="flex justify-end gap-3 max-w-7xl mx-auto mb-2">
+        <button
+          onClick={() => startDemo(0)}
+          className="px-4 py-1.5 text-sm rounded-lg bg-[#140b2e] border border-blue-400/30 text-blue-300 hover:bg-blue-950 transition"
+        >
+          ▶ Try Demo Question
+        </button>
         <button
           onClick={resetGame}
           className="px-4 py-1.5 text-sm rounded-lg bg-[#140b2e] border border-fuchsia-400/30 text-fuchsia-300 hover:bg-fuchsia-950 transition"
