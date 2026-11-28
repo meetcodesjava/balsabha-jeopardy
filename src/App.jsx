@@ -1,17 +1,26 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import data from "./data/questions.json";
+import {
+  playClick,
+  playReveal,
+  playSelect,
+  playCorrect,
+  playWrong,
+  playTick,
+  playTimeout,
+} from "./utils/sounds";
 
-import clickSound from "./assets/click.mp3";
-import revealSound from "./assets/reveal.mp3";
+const QUESTION_TIME = 30;
 
 function App() {
   const [selected, setSelected] = useState(null);
   const [showOptions, setShowOptions] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME);
+  const [isPaused, setIsPaused] = useState(false);
   const [visited, setVisited] = useState({});
-
-  const clickAudio = new Audio(clickSound);
-  const revealAudio = new Audio(revealSound);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("visited");
@@ -24,7 +33,47 @@ function App() {
     localStorage.setItem("visited", JSON.stringify(visited));
   }, [visited]);
 
-  // 🔥 Keyboard + Fullscreen + Sound
+  const revealAnswer = (timedOut = false) => {
+    clearInterval(timerRef.current);
+    setShowAnswer(true);
+
+    if (selected) {
+      const { categoryIndex, questionIndex } = selected;
+      const question = data.categories[categoryIndex].questions[questionIndex];
+      const isCorrect =
+        selectedOption !== null && question.options[selectedOption] === question.answer;
+
+      if (timedOut || selectedOption === null || !isCorrect) {
+        playWrong();
+      } else {
+        playCorrect();
+      }
+    }
+  };
+
+  // Countdown timer for the whole duration a question is open
+  useEffect(() => {
+    if (!selected || showAnswer || isPaused) return;
+
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timerRef.current);
+          revealAnswer(true);
+          return 0;
+        }
+        if (prev <= 6) {
+          playTick();
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, showAnswer, isPaused]);
+
+  // Keyboard + Fullscreen controls
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key.toLowerCase() === "f") {
@@ -37,67 +86,110 @@ function App() {
 
       if (!selected) return;
 
+      if (["1", "2", "3", "4"].includes(e.key) && showOptions && !showAnswer) {
+        const idx = Number(e.key) - 1;
+        const question =
+          data.categories[selected.categoryIndex].questions[selected.questionIndex];
+        if (idx < question.options.length) {
+          playSelect();
+          setSelectedOption(idx);
+        }
+      }
+
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
 
         if (!showOptions) {
-          revealAudio.currentTime = 0;
-          revealAudio.play();
+          playReveal();
           setShowOptions(true);
         } else if (!showAnswer) {
-          revealAudio.currentTime = 0;
-          revealAudio.play();
-          setShowAnswer(true);
+          revealAnswer(false);
         }
       }
 
       if (e.key === "Escape") {
-        setSelected(null);
-        setShowOptions(false);
-        setShowAnswer(false);
+        backToBoard();
       }
     };
 
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [selected, showOptions, showAnswer]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, showOptions, showAnswer, selectedOption]);
+
+  const backToBoard = () => {
+    clearInterval(timerRef.current);
+    setSelected(null);
+    setShowOptions(false);
+    setShowAnswer(false);
+    setSelectedOption(null);
+    setTimeLeft(QUESTION_TIME);
+    setIsPaused(false);
+  };
+
+  const resetGame = () => {
+    const confirmed = window.confirm(
+      "Reset the game? This will clear all answered questions."
+    );
+    if (!confirmed) return;
+    setVisited({});
+    localStorage.removeItem("visited");
+  };
 
   const colors = [
-    "from-yellow-400 to-yellow-600",
-    "from-green-400 to-green-600",
-    "from-pink-400 to-pink-600",
-    "from-blue-400 to-blue-600",
-    "from-purple-400 to-purple-600",
+    "from-blue-500 to-indigo-700",
+    "from-fuchsia-500 to-purple-700",
+    "from-pink-500 to-rose-700",
+    "from-violet-500 to-blue-700",
+    "from-indigo-500 to-fuchsia-700",
   ];
+
+  const cosmicBg =
+    "bg-[radial-gradient(circle_at_15%_15%,rgba(236,72,153,0.3),transparent_55%),radial-gradient(circle_at_85%_10%,rgba(59,130,246,0.3),transparent_55%),radial-gradient(circle_at_center,_#241347,_#060414_75%)]";
 
   // ================= QUESTION VIEW =================
   if (selected) {
     const { categoryIndex, questionIndex } = selected;
-    const question =
-      data.categories[categoryIndex].questions[questionIndex];
+    const question = data.categories[categoryIndex].questions[questionIndex];
+
+    let timerColor = "text-green-400";
+    if (timeLeft <= 15 && timeLeft > 6) timerColor = "text-yellow-400";
+    if (timeLeft <= 6) timerColor = "text-red-500";
 
     return (
-      <div className="min-h-screen flex items-center justify-center text-white p-6 bg-[radial-gradient(circle_at_top,_#0f172a,_#020617_70%)] animate-fadeIn">
-        <div className="relative bg-[#0b1220] p-10 rounded-2xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.9)] max-w-3xl w-full text-center">
-
-          <h2 className="text-xs tracking-widest uppercase text-gray-400 mb-2">
+      <div className={`min-h-screen flex items-center justify-center text-white p-6 ${cosmicBg} animate-fadeIn`}>
+        <div className="relative bg-[#140b2e]/90 p-10 rounded-2xl border border-fuchsia-400/20 shadow-[0_0_40px_rgba(0,0,0,0.9)] max-w-3xl w-full text-center">
+          <h2 className="text-xs tracking-widest uppercase text-fuchsia-300/70 mb-2">
             {data.categories[categoryIndex].name}
           </h2>
 
-          <h1 className="text-4xl font-bold mb-6 text-transparent bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text">
-            {question.points}
-          </h1>
+          <h1 className="jeopardy-points text-5xl mb-3">{question.points}</h1>
 
-          <p className="text-xl mb-8 leading-relaxed">
-            {question.question}
-          </p>
+          {!showAnswer && (
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div
+                className={`text-3xl font-extrabold tabular-nums ${timerColor} ${
+                  timeLeft <= 6 && !isPaused ? "animate-pulse" : ""
+                }`}
+              >
+                ⏱ {isPaused ? "Paused" : `${timeLeft}s`}
+              </div>
+              <button
+                onClick={() => setIsPaused((p) => !p)}
+                className="px-3 py-1 text-sm rounded-lg bg-[#1f1147] border border-fuchsia-400/30 text-fuchsia-300 hover:bg-fuchsia-950 transition"
+              >
+                {isPaused ? "▶ Resume" : "⏸ Pause"}
+              </button>
+            </div>
+          )}
+
+          <p className="text-xl mb-8 leading-relaxed">{question.question}</p>
 
           {!showOptions && (
             <button
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-700 shadow-[0_0_15px_rgba(59,130,246,0.6)] hover:scale-105 active:scale-95 transition"
+              className="px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-fuchsia-600 shadow-[0_0_15px_rgba(168,85,247,0.6)] hover:scale-105 active:scale-95 transition"
               onClick={() => {
-                revealAudio.currentTime = 0;
-                revealAudio.play();
+                playReveal();
                 setShowOptions(true);
               }}
             >
@@ -106,50 +198,70 @@ function App() {
           )}
 
           {showOptions && (
-            <div className="space-y-3 mt-6">
-              {question.options.map((opt, i) => (
-                <div
-                  key={i}
-                  className="p-3 rounded-lg bg-[#020617] border border-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] animate-fadeIn"
-                >
-                  {opt}
-                </div>
-              ))}
+            <div className="space-y-3 mt-2">
+              {question.options.map((opt, i) => {
+                const isSelected = selectedOption === i;
+                const isCorrectOpt = opt === question.answer;
+
+                let optionClasses =
+                  "p-3 rounded-lg border animate-fadeIn transition ";
+
+                if (showAnswer) {
+                  if (isCorrectOpt) {
+                    optionClasses +=
+                      "bg-green-600/30 border-green-400 text-green-300 shadow-[0_0_15px_rgba(34,197,94,0.5)]";
+                  } else if (isSelected) {
+                    optionClasses +=
+                      "bg-red-600/30 border-red-400 text-red-300 shadow-[0_0_15px_rgba(239,68,68,0.5)]";
+                  } else {
+                    optionClasses += "bg-[#140b2e] border-white/10 opacity-60";
+                  }
+                } else {
+                  optionClasses += isSelected
+                    ? "bg-fuchsia-600/30 border-fuchsia-400 shadow-[0_0_15px_rgba(217,70,239,0.5)] cursor-pointer"
+                    : "bg-[#140b2e] border-white/10 hover:border-fuchsia-400/50 cursor-pointer";
+                }
+
+                return (
+                  <div
+                    key={i}
+                    className={optionClasses}
+                    onClick={() => {
+                      if (showAnswer) return;
+                      playSelect();
+                      setSelectedOption(i);
+                    }}
+                  >
+                    {opt}
+                  </div>
+                );
+              })}
             </div>
           )}
 
           {showOptions && !showAnswer && (
             <button
               className="mt-6 px-6 py-2 rounded-lg bg-gradient-to-r from-green-500 to-green-700 shadow-[0_0_15px_rgba(34,197,94,0.6)] hover:scale-105 active:scale-95 transition"
-              onClick={() => {
-                revealAudio.currentTime = 0;
-                revealAudio.play();
-                setShowAnswer(true);
-              }}
+              onClick={() => revealAnswer(false)}
             >
               Show Answer
             </button>
           )}
 
           {showAnswer && (
-            <h3 className="mt-6 text-2xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(34,197,94,0.8)] animate-fadeIn">
-              {question.answer}
+            <h3 className="mt-6 text-2xl font-bold text-blue-300 drop-shadow-[0_0_10px_rgba(96,165,250,0.8)] animate-fadeIn">
+              Correct Answer: {question.answer}
             </h3>
           )}
 
           <div className="mt-10">
             <button
-              className="px-6 py-2 rounded-lg bg-red-600 hover:bg-red-700 active:scale-95 transition"
-              onClick={() => {
-                setSelected(null);
-                setShowOptions(false);
-                setShowAnswer(false);
-              }}
+              className="px-6 py-2 rounded-lg bg-red-700 hover:bg-red-800 active:scale-95 transition"
+              onClick={backToBoard}
             >
               Back to Board
             </button>
           </div>
-
         </div>
       </div>
     );
@@ -157,19 +269,31 @@ function App() {
 
   // ================= BOARD VIEW =================
   return (
-    <div className="min-h-screen text-white p-6 bg-[radial-gradient(circle_at_top,_#0f172a,_#020617_70%)] animate-fadeIn">
+    <div className={`min-h-screen text-white p-6 ${cosmicBg} animate-fadeIn`}>
+      <div className="flex justify-end max-w-7xl mx-auto mb-2">
+        <button
+          onClick={resetGame}
+          className="px-4 py-1.5 text-sm rounded-lg bg-[#140b2e] border border-fuchsia-400/30 text-fuchsia-300 hover:bg-fuchsia-950 transition"
+        >
+          ↺ Reset Game
+        </button>
+      </div>
 
-      <h1 className="text-6xl font-extrabold text-center mb-12 tracking-widest bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 text-transparent bg-clip-text drop-shadow-[0_0_25px_rgba(139,92,246,0.8)]">
-        JEOPARDY
+      <div className="text-center mb-2 text-fuchsia-300/80 text-sm tracking-widest uppercase">
+        Jay Swaminarayan Das Na Das Banavsoji
+      </div>
+
+      <h1 className="jeopardy-title text-7xl text-center mb-12">
+        BAL SABHA QUIZ
       </h1>
 
       <div className="grid grid-cols-5 gap-6 max-w-7xl mx-auto">
         {data.categories.map((category, i) => (
           <div
             key={i}
-            className="bg-[#0b1220] rounded-2xl p-4 border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-sm"
+            className="bg-[#140b2e]/90 rounded-2xl p-4 border border-fuchsia-400/20 shadow-[0_0_30px_rgba(0,0,0,0.8)] backdrop-blur-sm"
           >
-            <h2 className="text-center text-xs tracking-wider uppercase mb-4 text-gray-400">
+            <h2 className="text-center text-xs tracking-wider uppercase mb-4 text-fuchsia-300/70">
               {category.name}
             </h2>
 
@@ -181,13 +305,14 @@ function App() {
                 <div
                   key={j}
                   onClick={() => {
-                    clickAudio.currentTime = 0;
-                    clickAudio.play();
+                    playClick();
 
-                    setSelected({
-                      categoryIndex: i,
-                      questionIndex: j,
-                    });
+                    setSelected({ categoryIndex: i, questionIndex: j });
+                    setShowOptions(false);
+                    setShowAnswer(false);
+                    setSelectedOption(null);
+                    setTimeLeft(QUESTION_TIME);
+                    setIsPaused(false);
 
                     setVisited((prev) => ({
                       ...prev,
@@ -195,8 +320,9 @@ function App() {
                     }));
                   }}
                   className={`
+                    jeopardy-tile
                     mb-3 py-4 text-center rounded-xl cursor-pointer
-                    font-bold text-lg text-white
+                    text-xl text-white
                     transition-all duration-300
                     relative overflow-hidden
                     ${

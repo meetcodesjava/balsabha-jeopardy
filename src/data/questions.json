@@ -1,107 +1,92 @@
 {
   "categories": [
     {
+      "name": "Science",
+      "questions": [
+        {
+          "points": 200,
+          "question": "Which part of your body helps you think and remember things?",
+          "options": ["Brain", "Heart", "Legs", "Stomach"],
+          "answer": "Brain"
+        },
+        {
+          "points": 400,
+          "question": "Which animal has three hearts?",
+          "options": ["Shark", "Octopus", "Dolphin", "Jellyfish"],
+          "answer": "Octopus"
+        },
+        {
+          "points": 600,
+          "question": "If you shout on the Moon, can your friend standing nearby hear you?",
+          "options": [
+            "Yes, sound is louder on the Moon",
+            "No, there is no air on the Moon to carry sound",
+            "Yes, after 10 seconds",
+            "No, because it is too cold"
+          ],
+          "answer": "No, there is no air on the Moon to carry sound"
+        },
+        {
+          "points": 800,
+          "question": "You put ice cubes in a full glass of water. When the ice melts, what happens to the water level?",
+          "options": [
+            "It rises and spills over",
+            "It falls a lot",
+            "It stays about the same",
+            "It turns into steam"
+          ],
+          "answer": "It stays about the same"
+        },
+        {
+          "points": 1000,
+          "question": "Why do astronauts float inside the Space Station?",
+          "options": [
+            "There is no gravity at all in space",
+            "They and the Space Station are falling around Earth together",
+            "Their suits make them weightless",
+            "Space has an anti-gravity machine"
+          ],
+          "answer": "They and the Space Station are falling around Earth together"
+        }
+      ]
+    },
+    {
       "name": "General Knowledge",
       "questions": [
         {
           "points": 200,
-          "question": "While the Tiger is our National Animal, which animal holds the official title of India's \"National Heritage Animal\"?",
-          "options": ["Lion", "Elephant", "Rhinoceros", "Leopard"],
-          "answer": "Elephant"
+          "question": "What is the money used in Japan called?",
+          "options": ["Yuan", "Won", "Yen", "Rupee"],
+          "answer": "Yen"
         },
         {
           "points": 400,
-          "question": "Which iconic monument was built specifically to welcome King George V and Queen Mary on their visit to India in 1911?",
-          "options": ["India Gate", "Victoria Memorial", "Gateway of India", "Taj Mahal Palace"],
-          "answer": "Gateway of India"
+          "question": "Which Indian city is called the \"Pink City\"?",
+          "options": ["Jaipur", "Mumbai", "Ahmedabad", "Udaipur"],
+          "answer": "Jaipur"
         },
         {
           "points": 600,
-          "question": "Which Indian city is famously known as the \"Silicon Valley of India\"?",
-          "options": ["Hyderabad", "Pune", "Chennai", "Bengaluru"],
-          "answer": "Bengaluru"
+          "question": "Who wrote India's national anthem, \"Jana Gana Mana\"?",
+          "options": [
+            "Mahatma Gandhi",
+            "Rabindranath Tagore",
+            "Subhas Chandra Bose",
+            "Bankim Chandra Chattopadhyay"
+          ],
+          "answer": "Rabindranath Tagore"
         },
         {
           "points": 800,
-          "question": "India hosted the G20 Leaders' Summit for the first time in which year?",
-          "options": ["2021", "2022", "2023", "2024"],
-          "answer": "2023"
+          "question": "Which Indian space mission landed near the Moon's south pole in 2023?",
+          "options": ["Chandrayaan-2", "Chandrayaan-3", "Mangalyaan", "Gaganyaan"],
+          "answer": "Chandrayaan-3"
         },
         {
           "points": 1000,
-          "question": "Which Indian state shares its international borders with three countries: Nepal, Bhutan, and China?",
-          "options": ["Arunachal Pradesh", "Sikkim", "Uttarakhand", "West Bengal"],
-          "answer": "Sikkim"
-        }
-      ]
-    },
-    {
-      "name": "Science & Tech",
-      "questions": [
-        {
-          "points": 200,
-          "question": "What is the two-letter chemical symbol for Gold?",
-          "options": ["Go", "Gd", "Au", "Ag"],
-          "answer": "Au"
-        },
-        {
-          "points": 400,
-          "question": "Which planet in our solar system currently holds the record for having the highest number of recognized moons?",
-          "options": ["Jupiter", "Mars", "Uranus", "Saturn"],
-          "answer": "Saturn"
-        },
-        {
-          "points": 600,
-          "question": "We use it on our smartphones every day, but what does the 'G' stand for in \"5G\" network technology?",
-          "options": ["Gigabit", "Generation", "Global", "Grid"],
-          "answer": "Generation"
-        },
-        {
-          "points": 800,
-          "question": "What is the name of India's first dedicated space mission launched by ISRO to study the Sun?",
-          "options": ["Surya-1", "Bhaskar-Pro", "Aditya-L1", "Helios-A"],
-          "answer": "Aditya-L1"
-        },
-        {
-          "points": 1000,
-          "question": "The incredibly powerful James Webb Space Telescope primarily observes the universe using which type of light?",
-          "options": ["Ultraviolet", "X-Ray", "Infrared", "Microwave"],
-          "answer": "Infrared"
-        }
-      ]
-    },
-    {
-      "name": "The Scroll",
-      "questions": [
-        {
-          "points": 200,
-          "question": "What does the popular internet abbreviation \"POV\" stand for, especially seen on Reels and Shorts?",
-          "options": ["Play On Video", "Point Of View", "Power Of Vision", "Place Of Value"],
-          "answer": "Point Of View"
-        },
-        {
-          "points": 400,
-          "question": "If someone says \"No Cap\" during a conversation or in a comment section, what are they trying to convey?",
-          "options": ["They are leaving", "They forgot their hat", "They are telling the truth / not lying", "They are angry"],
-          "answer": "They are telling the truth / not lying"
-        },
-        {
-          "points": 600,
-          "question": "Which AI chatbot, developed by the company OpenAI, became a massive global sensation for its ability to answer questions and write code?",
-          "options": ["Gemini", "Copilot", "ChatGPT", "Siri"],
-          "answer": "ChatGPT"
-        },
-        {
-          "points": 800,
-          "question": "Originally a gaming term, what three-letter abbreviation is now used as slang to describe someone who just blindly follows trends without thinking for themselves?",
-          "options": ["AFK", "NPC", "BRB", "BOT"],
-          "answer": "NPC"
-        },
-        {
-          "points": 1000,
-          "question": "What is the popular term for the harmful habit of obsessively scrolling through negative, sad, or alarming news on social media for long periods of time?",
-          "options": ["Rage-baiting", "Ghosting", "Doomscrolling", "Phishing"],
-          "answer": "Doomscrolling"
+          "question": "Which country has a flag that is not a simple rectangle shape?",
+          "options": ["Nepal", "Japan", "Switzerland", "India"],
+          "answer": "Nepal"
         }
       ]
     },
@@ -110,33 +95,83 @@
       "questions": [
         {
           "points": 200,
-          "question": "In the IPL, what is the official term for the rule introduced in 2023 that allows a team to replace a player in the playing XI during the middle of the match?",
-          "options": ["Super Sub", "X-Factor", "Impact Player", "Tactical Sub"],
-          "answer": "Impact Player"
+          "question": "How many players from one team play on the court in basketball?",
+          "options": ["5", "6", "7", "4"],
+          "answer": "5"
         },
         {
           "points": 400,
-          "question": "Which Formula 1 driver currently holds the all-time record for the most consecutive race wins in a single season?",
-          "options": ["Lewis Hamilton", "Max Verstappen", "Michael Schumacher", "Sebastian Vettel"],
-          "answer": "Max Verstappen"
+          "question": "In which sport do players use the words \"love\" and \"deuce\"?",
+          "options": ["Badminton", "Tennis", "Table tennis", "Squash"],
+          "answer": "Tennis"
         },
         {
           "points": 600,
-          "question": "Who is the first and only Indian woman to win two consecutive Olympic medals in an individual sport?",
-          "options": ["Mary Kom", "Saina Nehwal", "Lovlina Borgohain", "PV Sindhu"],
-          "answer": "PV Sindhu"
+          "question": "In Formula 1 racing, which flag tells drivers the race has ended?",
+          "options": ["Red flag", "Yellow flag", "Chequered flag", "Green flag"],
+          "answer": "Chequered flag"
         },
         {
           "points": 800,
-          "question": "In April 2024, which Indian chess prodigy made history by becoming the youngest-ever winner of the FIDE Candidates Tournament at just 17 years old?",
-          "options": ["Rameshbabu Praggnanandhaa", "Nihal Sarin", "Vidit Gujrathi", "Gukesh D"],
-          "answer": "Gukesh D"
+          "question": "What do we call it when a batter hits six sixes in a row in one over?",
+          "options": ["Double century", "Over of destruction", "Six sixes in an over", "Maximum over"],
+          "answer": "Six sixes in an over"
         },
         {
           "points": 1000,
-          "question": "Which fast bowler holds the record for taking the fastest 50 wickets in IPL history, achieving the milestone in just 27 matches?",
-          "options": ["Lasith Malinga", "Jasprit Bumrah", "Kagiso Rabada", "Rashid Khan"],
-          "answer": "Kagiso Rabada"
+          "question": "Which Indian player became the youngest-ever World Chess Champion in 2024?",
+          "options": ["R. Praggnanandhaa", "Arjun Erigaisi", "D. Gukesh", "Viswanathan Anand"],
+          "answer": "D. Gukesh"
+        }
+      ]
+    },
+    {
+      "name": "The Scroll",
+      "questions": [
+        {
+          "points": 200,
+          "question": "In reels and shorts, what does \"POV\" mean?",
+          "options": ["Point Of View", "Play On Video", "Power Of Vision", "Place Of Value"],
+          "answer": "Point Of View"
+        },
+        {
+          "points": 400,
+          "question": "When someone calls their favourite player the \"GOAT\", what does GOAT mean?",
+          "options": ["Greatest Of All Time", "Game Over All Teams", "Go On And Try", "Great Overall Athlete"],
+          "answer": "Greatest Of All Time"
+        },
+        {
+          "points": 600,
+          "question": "If your friend says \"No cap\" after telling you something, what are they saying?",
+          "options": [
+            "They forgot their cap",
+            "They are telling the truth, not lying",
+            "They are leaving right now",
+            "They are very angry"
+          ],
+          "answer": "They are telling the truth, not lying"
+        },
+        {
+          "points": 800,
+          "question": "In Gen Z slang, calling someone a \"Sigma\" usually means they are...",
+          "options": [
+            "Someone who copies everyone else",
+            "Someone independent who does their own thing",
+            "A type of math formula",
+            "A new dance move"
+          ],
+          "answer": "Someone independent who does their own thing"
+        },
+        {
+          "points": 1000,
+          "question": "The viral YouTube series \"Skibidi Toilet\" is mainly about...",
+          "options": [
+            "Toilets with human heads battling camera-headed people",
+            "A cooking competition show",
+            "A cricket tournament",
+            "Toilets that can talk about homework"
+          ],
+          "answer": "Toilets with human heads battling camera-headed people"
         }
       ]
     },
@@ -145,33 +180,48 @@
       "questions": [
         {
           "points": 200,
-          "question": "What was the childhood name of Bhagwan Swaminarayan before he began his Kalyan Yatra?",
-          "options": ["Nilkanth", "Sahajanand", "Ghanshyam", "Sarjoo"],
+          "question": "What was Bhagwan Swaminarayan's childhood name?",
+          "options": ["Nilkanth", "Sahajanand", "Ghanshyam", "Hariprasad"],
           "answer": "Ghanshyam"
         },
         {
           "points": 400,
-          "question": "Which spiritual leader expressed his immense love for the youth and sincere bhakti towards his guru, Yogiji Maharaj, through the famous sutra: \"Yuvako maru hriday che, yuvako maru sarvasva che\"?",
-          "options": ["P.P. Prabodh Swamiji", "P.P. Hariprasad Swamiji", "Shastriji Maharaj", "Bhagatji Maharaj"],
-          "answer": "P.P. Hariprasad Swamiji"
+          "question": "What is the name of Bhagwan Swaminarayan's famous book of teachings?",
+          "options": ["Vachanamrut", "Ramayan", "Arthashastra", "Mahabharat"],
+          "answer": "Vachanamrut"
         },
         {
           "points": 600,
-          "question": "Bhagwan Swaminarayan wrote which foundational scripture containing 212 shlokas that outlines the daily code of conduct for all devotees?",
-          "options": ["Vachanamrut", "Shikshapatri", "Swamini Vato", "Bhaktichintamani"],
-          "answer": "Shikshapatri"
+          "question": "Why did Bhagwan Krishna lift the Govardhan mountain?",
+          "options": [
+            "To show off His strength",
+            "To protect the people of Vrindavan from heavy rain",
+            "To build a palace",
+            "To win a game"
+          ],
+          "answer": "To protect the people of Vrindavan from heavy rain"
         },
         {
           "points": 800,
-          "question": "Guruhari P.P. Prabodh Swamiji has given a golden key for students. To score 95% in any exam (\"Jo tamare koi pan pariksha ma 95% score karva hoi toh...\"), living life according to which specific Vachanamrut is essential?",
-          "options": ["Vadtal 11", "Gadhada Pratham 22", "Gadhada Pratham 18", "Loya 12"],
-          "answer": "Gadhada Pratham 18"
+          "question": "When Shri Ram was sent to the forest, what did Bharat do with Ram's paduka (sandals)?",
+          "options": [
+            "He wore them and became king himself",
+            "He placed them on the throne and ruled in Ram's name",
+            "He threw them away",
+            "He gave them to Hanuman"
+          ],
+          "answer": "He placed them on the throne and ruled in Ram's name"
         },
         {
           "points": 1000,
-          "question": "For a student like us who studies in school or college, which of Guruhari P.P. Prabodh Swamiji’s four sutras (Seva, Smruti, Suhradbhav, Swadharma) represents their most important primary duty?",
-          "options": ["Seva", "Smruti", "Suhradbhav", "Swadharma"],
-          "answer": "Swadharma"
+          "question": "Which of these is the best way to follow Bhagwan Swaminarayan's teachings at school?",
+          "options": [
+            "Cheat in an exam if no one is watching",
+            "Be honest, respect others, and avoid bad habits",
+            "Make fun of weaker students",
+            "Copy homework from friends"
+          ],
+          "answer": "Be honest, respect others, and avoid bad habits"
         }
       ]
     }
