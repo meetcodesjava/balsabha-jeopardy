@@ -5,9 +5,9 @@
       "questions": [
         {
           "points": 200,
-          "question": "Which part of your body helps you think and remember things?",
-          "options": ["Brain", "Heart", "Legs", "Stomach"],
-          "answer": "Brain"
+          "question": "Which part of a plant makes food using sunlight?",
+          "options": ["Leaves", "Roots", "Stem", "Flower"],
+          "answer": "Leaves"
         },
         {
           "points": 400,
@@ -17,21 +17,21 @@
         },
         {
           "points": 600,
-          "question": "If you shout on the Moon, can your friend standing nearby hear you?",
+          "question": "You shout loudly on the Moon. Can your friend standing next to you hear you?",
           "options": [
             "Yes, sound is louder on the Moon",
-            "No, there is no air on the Moon to carry sound",
-            "Yes, after 10 seconds",
+            "No, because there is no air on the Moon",
+            "Yes, but only after 10 seconds",
             "No, because it is too cold"
           ],
-          "answer": "No, there is no air on the Moon to carry sound"
+          "answer": "No, because there is no air on the Moon"
         },
         {
           "points": 800,
-          "question": "You put ice cubes in a full glass of water. When the ice melts, what happens to the water level?",
+          "question": "You put ice in a full glass of water. The ice melts. What happens to the water level?",
           "options": [
             "It rises and spills over",
-            "It falls a lot",
+            "It goes down a lot",
             "It stays about the same",
             "It turns into steam"
           ],
@@ -42,11 +42,11 @@
           "question": "Why do astronauts float inside the Space Station?",
           "options": [
             "There is no gravity at all in space",
-            "They and the Space Station are falling around Earth together",
+            "They and the Space Station are falling together around the Earth",
             "Their suits make them weightless",
-            "Space has an anti-gravity machine"
+            "Space has a special machine with no gravity"
           ],
-          "answer": "They and the Space Station are falling around Earth together"
+          "answer": "They and the Space Station are falling together around the Earth"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "questions": [
         {
           "points": 200,
-          "question": "What is the money used in Japan called?",
+          "question": "What is the money of Japan called?",
           "options": ["Yuan", "Won", "Yen", "Rupee"],
           "answer": "Yen"
         },
@@ -78,13 +78,13 @@
         },
         {
           "points": 800,
-          "question": "Which Indian space mission landed near the Moon's south pole in 2023?",
+          "question": "Which Indian space mission landed near the Moon in 2023?",
           "options": ["Chandrayaan-2", "Chandrayaan-3", "Mangalyaan", "Gaganyaan"],
           "answer": "Chandrayaan-3"
         },
         {
           "points": 1000,
-          "question": "Which country has a flag that is not a simple rectangle shape?",
+          "question": "Which country's flag is not shaped like a rectangle?",
           "options": ["Nepal", "Japan", "Switzerland", "India"],
           "answer": "Nepal"
         }
@@ -95,31 +95,31 @@
       "questions": [
         {
           "points": 200,
-          "question": "How many players from one team play on the court in basketball?",
-          "options": ["5", "6", "7", "4"],
-          "answer": "5"
+          "question": "How many players from one team are on the field in a game of hockey?",
+          "options": ["9", "10", "11", "13"],
+          "answer": "11"
         },
         {
           "points": 400,
-          "question": "In which sport do players use the words \"love\" and \"deuce\"?",
+          "question": "Which sport uses the words \"love\" and \"deuce\"?",
           "options": ["Badminton", "Tennis", "Table tennis", "Squash"],
           "answer": "Tennis"
         },
         {
           "points": 600,
-          "question": "In Formula 1 racing, which flag tells drivers the race has ended?",
+          "question": "In car racing (Formula 1), which flag shows that the race has ended?",
           "options": ["Red flag", "Yellow flag", "Chequered flag", "Green flag"],
           "answer": "Chequered flag"
         },
         {
           "points": 800,
-          "question": "What do we call it when a batter hits six sixes in a row in one over?",
-          "options": ["Double century", "Over of destruction", "Six sixes in an over", "Maximum over"],
-          "answer": "Six sixes in an over"
+          "question": "Which country has won the most Cricket World Cups?",
+          "options": ["India", "Australia", "West Indies", "England"],
+          "answer": "Australia"
         },
         {
           "points": 1000,
-          "question": "Which Indian player became the youngest-ever World Chess Champion in 2024?",
+          "question": "Which Indian became the youngest-ever World Chess Champion in 2024?",
           "options": ["R. Praggnanandhaa", "Arjun Erigaisi", "D. Gukesh", "Viswanathan Anand"],
           "answer": "D. Gukesh"
         }
@@ -136,13 +136,13 @@
         },
         {
           "points": 400,
-          "question": "When someone calls their favourite player the \"GOAT\", what does GOAT mean?",
+          "question": "People call their favourite player the \"GOAT\". What does GOAT mean?",
           "options": ["Greatest Of All Time", "Game Over All Teams", "Go On And Try", "Great Overall Athlete"],
           "answer": "Greatest Of All Time"
         },
         {
           "points": 600,
-          "question": "If your friend says \"No cap\" after telling you something, what are they saying?",
+          "question": "Your friend says \"No cap\" after telling you something. What do they mean?",
           "options": [
             "They forgot their cap",
             "They are telling the truth, not lying",
@@ -153,25 +153,25 @@
         },
         {
           "points": 800,
-          "question": "In Gen Z slang, calling someone a \"Sigma\" usually means they are...",
+          "question": "People online call someone a \"Sigma\". What does that mean?",
           "options": [
             "Someone who copies everyone else",
-            "Someone independent who does their own thing",
+            "Someone who does their own thing and does not follow the crowd",
             "A type of math formula",
             "A new dance move"
           ],
-          "answer": "Someone independent who does their own thing"
+          "answer": "Someone who does their own thing and does not follow the crowd"
         },
         {
           "points": 1000,
-          "question": "The viral YouTube series \"Skibidi Toilet\" is mainly about...",
+          "question": "What is the viral YouTube show \"Skibidi Toilet\" about?",
           "options": [
-            "Toilets with human heads battling camera-headed people",
+            "Toilets with human heads fighting people with camera heads",
             "A cooking competition show",
             "A cricket tournament",
-            "Toilets that can talk about homework"
+            "Toilets that help with homework"
           ],
-          "answer": "Toilets with human heads battling camera-headed people"
+          "answer": "Toilets with human heads fighting people with camera heads"
         }
       ]
     },
@@ -203,7 +203,7 @@
         },
         {
           "points": 800,
-          "question": "When Shri Ram was sent to the forest, what did Bharat do with Ram's paduka (sandals)?",
+          "question": "Shri Ram went to live in the forest. What did Bharat do with Ram's sandals (paduka)?",
           "options": [
             "He wore them and became king himself",
             "He placed them on the throne and ruled in Ram's name",
@@ -214,7 +214,7 @@
         },
         {
           "points": 1000,
-          "question": "Which of these is the best way to follow Bhagwan Swaminarayan's teachings at school?",
+          "question": "What is the best way to follow Bhagwan Swaminarayan's teachings at school?",
           "options": [
             "Cheat in an exam if no one is watching",
             "Be honest, respect others, and avoid bad habits",
